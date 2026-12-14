@@ -13,3 +13,5 @@ A small web app for a group to log Bible chapters read and minutes prayed, cheer
 4. Open the site and log in first with your own name. The first person to log in becomes the main admin.
 
 Anyone with the link can use the site, so share it only with your group.
+
+Live site: Vercel project grow_faith_vercel, deployed from this repo (main).
