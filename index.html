@@ -26,7 +26,7 @@ main{padding:18px 16px 60px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .chip{border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
 .chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
-.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.counters{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .ctr{background:var(--card);border-radius:22px;padding:18px}
 .ctr h2{font-size:20px}
 .ctr small{color:var(--mut)}
@@ -168,7 +168,7 @@ ko:{title:'성경·기도 기록',sub:'탭으로 오늘을 기록하고 팀을 �
  loginH:'이름을 입력하세요',loginP:'전에 쓴 이름을 넣으면 기록이 이어져요. 처음 쓰는 이름이면 새 계정이 만들어져요.',namePh:'이름',cont:'계속',
  as:n=>`<b>${n}</b>님으로 로그인됨`,notYou:'본인이 아닌가요?',days:['오늘','어제','그저께'],
  bible:'성경',chRead:'읽은 장 수',chapters:'장',prayer:'기도',minPrayed:'기도한 시간',minutes:'분',
- progH:'현재 진도',progP:'어디까지 읽었나요? (선택)',bookW:'책',chW:'장',setProg:'진도 넣기',noProg:'휠로 책과 장을 고르고 진도 넣기를 누르세요.',progFmt:(b,n)=>`${b} ${n}장`,chFmt:n=>`${n}장`,cShort:n=>`${n}장`,mShort:n=>`${n}분`,books:'읽은 책',ot:'구약',nt:'신약',add:'선택',noBooks:'휠을 돌려 책을 고르고 선택을 누르세요.',addRec:'기록 추가',added:'추가됐어요',hint:'기록 추가를 눌러야 저장돼요.',entriesH:'이 날의 기록',noEntries:'아직 추가한 기록이 없어요.',delEntry:'기록 삭제',delQ:'삭제?',rmBook:'빼기',
+ progH:'책갈피',progP:'어디까지 읽었나요? (선택)',bookW:'책',chW:'장',setProg:'책갈피 넣기',noProg:'휠로 책과 장을 고르고 책갈피 넣기를 누르세요.',progFmt:(b,n)=>`${b} ${n}장`,chFmt:n=>`${n}장`,cShort:n=>`${n}장`,mShort:n=>`${n}분`,books:'읽은 책',ot:'구약',nt:'신약',add:'선택',noBooks:'휠을 돌려 책을 고르고 선택을 누르세요.',addRec:'기록 추가',added:'추가됐어요',hint:'기록 추가를 눌러야 저장돼요.',entriesH:'이 날의 기록',noEntries:'아직 추가한 기록이 없어요.',delEntry:'기록 삭제',delQ:'삭제?',rmBook:'빼기',
  thisWeek:'이번 주',noTeamYet:'아직 팀 없음',teamName:n=>`${n} 팀`,notOnTeam:'아직 팀에 속해 있지 않아요. 관리자가 추가해 줄 거예요.',
  ppl:n=>`${n}명`,noRec:'최근 7일 동안 기록이 없어요.',cheeredBy:'응원: ',you:' (나)',heart:'하트',thumb:'좋아요',
  period:{week:'이번 주',month:'이번 달',all:'전체'},metric:{c:'장 수',m:'기도 시간'},bL:'성경',pL:'기도',by:{per:'1인당',tot:'팀 합계'},
@@ -182,7 +182,7 @@ en:{title:'Bible and prayer tracker',sub:'Tap to log today. Cheer your team.',ta
  loginH:"What's your name?",loginP:'Type the name you used before to pick up your records. A new name starts a new account.',namePh:'Your name',cont:'Continue',
  as:n=>`Logged in as <b>${n}</b>`,notYou:'Not you?',days:['Today','Yesterday','2 days ago'],
  bible:'Bible',chRead:'Chapters read',chapters:'chapters',prayer:'Prayer',minPrayed:'Minutes prayed',minutes:'minutes',
- progH:'Where you are',progP:'How far have you read? (optional)',bookW:'Book',chW:'Chapter',setProg:'Set progress',noProg:'Pick a book and chapter, then tap Set progress.',progFmt:(b,n)=>`${b} ${n}`,chFmt:n=>`${n}`,cShort:n=>`${n} ch`,mShort:n=>`${n} min`,books:'Books read',ot:'Old Testament',nt:'New Testament',add:'Select',noBooks:'Spin a wheel to a book and tap Select.',addRec:'Add record',added:'Added',hint:'Tap Add record to save.',entriesH:'Records for this day',noEntries:'Nothing added yet.',delEntry:'Delete record',delQ:'Delete?',rmBook:'Remove',
+ progH:'Bookmark',progP:'How far have you read? (optional)',bookW:'Book',chW:'Chapter',setProg:'Set bookmark',noProg:'Pick a book and chapter, then tap Set bookmark.',progFmt:(b,n)=>`${b} ${n}`,chFmt:n=>`${n}`,cShort:n=>`${n} ch`,mShort:n=>`${n} min`,books:'Books read',ot:'Old Testament',nt:'New Testament',add:'Select',noBooks:'Spin a wheel to a book and tap Select.',addRec:'Add record',added:'Added',hint:'Tap Add record to save.',entriesH:'Records for this day',noEntries:'Nothing added yet.',delEntry:'Delete record',delQ:'Delete?',rmBook:'Remove',
  thisWeek:'This week',noTeamYet:'Not on a team yet',teamName:n=>`Team ${n}`,notOnTeam:"You're not on a team yet. An admin will add you.",
  ppl:n=>`${n} people`,noRec:'No records in the last 7 days yet.',cheeredBy:'Cheered by ',you:' (you)',heart:'Heart',thumb:'Thumbs up',
  period:{week:'This week',month:'This month',all:'All time'},metric:{c:'Chapters',m:'Prayer minutes'},bL:'Bible',pL:'Prayer',by:{per:'Per person',tot:'Team total'},
@@ -319,7 +319,7 @@ function run(w){
 function stopW(o){if(o.raf)cancelAnimationFrame(o.raf);o.raf=0;o.mode=''}
 function chItems(){const t=T();let h='';for(let i=0;i<cnt('ch');i++)h+=`<div class="wi" data-i="${i}">${esc(t.chFmt(i+1))}</div>`;return h}
 function refreshCh(){const o=W.ch;if(o.raf){cancelAnimationFrame(o.raf);o.raf=0;o.mode=''}S.wheel.ch=cIdx('ch',S.wheel.ch);o.pos=S.wheel.ch*IH;const el=document.querySelector('.wl[data-w="ch"] .wt');if(el)el.innerHTML=chItems();drawWheel('ch')}
-function initWheels(){if(S.wInit||!S.ready.logs)return;S.wInit=true;const p=lastProg(S.me);S.wheel.bk=p?p.k:0;S.wheel.ch=p?p.n-1:0;W.bk.pos=S.wheel.bk*IH;W.ch.pos=cIdx('ch',S.wheel.ch)*IH}
+function initWheels(){if(!S.ready.logs)return;const p=lastProg(S.me),k=p?p.k+':'+p.n:'';if(S.wInit&&(k===S.wKey||S.form.p||Date.now()<S.spinUntil))return;S.wInit=true;S.wKey=k;S.wheel.bk=p?p.k:0;S.wheel.ch=p?p.n-1:0;W.bk.pos=S.wheel.bk*IH;W.ch.pos=cIdx('ch',S.wheel.ch)*IH}
 function restoreWheels(){for(const w in W)drawWheel(w)}
 const M=$('#main');
 M.addEventListener('pointerdown',e=>{
@@ -462,16 +462,16 @@ function vLog(){
    <section class="ctr"><h2>${t.bible}</h2><small>${t.chRead}</small>
     <div class="row"><button class="rb minus" data-a="b" data-f="c" data-v="-1" aria-label="-1">−</button><div class="big" id="v-c">${r.c}<span>${t.chapters}</span></div><button class="rb plus" data-a="b" data-f="c" data-v="1" aria-label="+1">+</button></div>
     <div class="quick">${[1,3,5].map(n=>`<button data-a="b" data-f="c" data-v="${n}">+${n}</button>`).join('')}</div></section>
+   <section class="ctr"><h2>${t.progH}</h2><small>${t.progP}</small>
+    <div class="bchips">${r.p?`<span class="mchip">${esc(t.progFmt(bookName(r.p.k),r.p.n))}<button data-a="rmprog" aria-label="${t.rmBook}">×</button></span>`:`<small>${t.noProg}</small>`}</div>
+    <div class="chips" style="margin:10px 0 0">${['ot','nt'].map(x=>`<button class="chip" data-a="jump" data-v="${x}" aria-pressed="${(S.wheel.bk>=39)===(x==='nt')}">${t[x]}</button>`).join('')}</div>
+    <div class="wheels prog">${wheel('bk')}${wheel('ch')}</div>
+    <button class="btn wadd" data-a="setprog">${t.setProg}</button>
+   </section>
    <section class="ctr"><h2>${t.prayer}</h2><small>${t.minPrayed}</small>
     <div class="row"><button class="rb minus" data-a="b" data-f="m" data-v="-5" aria-label="-5">−</button><div class="big" id="v-m">${r.m}<span>${t.minutes}</span></div><button class="rb plus" data-a="b" data-f="m" data-v="5" aria-label="+5">+</button></div>
     <div class="quick">${[10,15,30].map(n=>`<button data-a="b" data-f="m" data-v="${n}">+${n}</button>`).join('')}</div></section>
   </div>
-  <section class="ctr" style="margin-top:14px"><h2>${t.progH}</h2><small>${t.progP}</small>
-   <div class="bchips">${r.p?`<span class="mchip">${esc(t.progFmt(bookName(r.p.k),r.p.n))}<button data-a="rmprog" aria-label="${t.rmBook}">×</button></span>`:`<small>${t.noProg}</small>`}</div>
-   <div class="chips" style="margin:10px 0 0">${['ot','nt'].map(x=>`<button class="chip" data-a="jump" data-v="${x}" aria-pressed="${(S.wheel.bk>=39)===(x==='nt')}">${t[x]}</button>`).join('')}</div>
-   <div class="wheels prog">${wheel('bk')}${wheel('ch')}</div>
-   <button class="btn wadd" data-a="setprog">${t.setProg}</button>
-  </section>
   <button class="btn save" data-a="save" ${empty||lw?'disabled':''}>${t.addRec}</button>
   ${empty?'':`<p class="hint">${t.hint}</p>`}
   <h2 class="sec">${t.entriesH}</h2>
