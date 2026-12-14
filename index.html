@@ -108,6 +108,7 @@ h2.sec{font-size:22px;margin:22px 0 10px}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .langb{border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px;min-height:44px;color:#fff;font-weight:700;flex:none}
 .wheels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.wheels.prog{grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-top:10px}
 .wcol h3{font-size:16px;text-align:center;margin-bottom:6px}
 .wheel{position:relative;height:200px;border-radius:16px;background:var(--bg);overflow:hidden;perspective:520px}
 .wheel::before{content:'';position:absolute;left:6px;right:6px;top:80px;height:40px;border-radius:10px;border:2px solid var(--wine2);pointer-events:none}
@@ -160,13 +161,14 @@ const BOOKS={
 ko:['창세기','출애굽기','레위기','민수기','신명기','여호수아','사사기','룻기','사무엘상','사무엘하','열왕기상','열왕기하','역대상','역대하','에스라','느헤미야','에스더','욥기','시편','잠언','전도서','아가','이사야','예레미야','예레미야애가','에스겔','다니엘','호세아','요엘','아모스','오바댜','요나','미가','나훔','하박국','스바냐','학개','스가랴','말라기','마태복음','마가복음','누가복음','요한복음','사도행전','로마서','고린도전서','고린도후서','갈라디아서','에베소서','빌립보서','골로새서','데살로니가전서','데살로니가후서','디모데전서','디모데후서','디도서','빌레몬서','히브리서','야고보서','베드로전서','베드로후서','요한일서','요한이서','요한삼서','유다서','요한계시록'],
 en:['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation']};
 const WH={ot:[0,39],nt:[39,66]},IH=40;
+const CHN=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
 const L={
 ko:{title:'성경·기도 기록',sub:'탭으로 오늘을 기록하고 팀을 응원하세요.',tabs:{log:'나의 하루',team:'우리 팀',ranks:'순위',profile:'프로필',help:'고객센터',admin:'관리'},profH:'내 이름',hlpH:'문제 신고',hlpP:'불편한 점이나 오류를 알려주세요. 관리자에게 전달돼요.',hlpPh:'어떤 문제가 있었나요?',hlpCap:'방금 화면 캡처',hlpPick:'사진 첨부',hlpRm:'사진 빼기',hlpSend:'보내기',hlpSent:'보냈어요. 고마워요!',hlpNeed:'내용이나 사진을 넣어 주세요.',hlpCapping:'캡처하는 중…',hlpCapFail:'캡처가 안 됐어요. 사진 첨부를 써 주세요.',hlpMine:'내가 보낸 신고',hlpInbox:'받은 신고',hlpOpen:'확인 중',hlpDone:'해결됨',hlpMarkDone:'해결됨으로',hlpReopen:'다시 열기',hlpShow:'사진 보기',hlpDel:'삭제',hlpDelSure:'정말 삭제',hlpNone:'아직 없어요.',hlpPhoto:'사진 있음',hlpFrom:'화면: ',profP:'이름을 바꾸면 다음부터 새 이름으로 로그인해요. 기록과 팀은 그대로예요.',saveName:'저장',nameTaken:'이미 다른 사람이 쓰는 이름이에요.',nameSaved:'이름을 바꿨어요',logoutB:'로그아웃',other:'EN',locale:'ko-KR',
  loading:'불러오는 중…',signin:'저장된 데이터에 연결할 수 없어요.',unreach:'저장된 데이터에 연결할 수 없어요.',
  loginH:'이름을 입력하세요',loginP:'전에 쓴 이름을 넣으면 기록이 이어져요. 처음 쓰는 이름이면 새 계정이 만들어져요.',namePh:'이름',cont:'계속',
  as:n=>`<b>${n}</b>님으로 로그인됨`,notYou:'본인이 아닌가요?',days:['오늘','어제','그저께'],
  bible:'성경',chRead:'읽은 장 수',chapters:'장',prayer:'기도',minPrayed:'기도한 시간',minutes:'분',
- books:'읽은 책',ot:'구약',nt:'신약',add:'선택',noBooks:'휠을 돌려 책을 고르고 선택을 누르세요.',addRec:'기록 추가',added:'추가됐어요',hint:'기록 추가를 눌러야 저장돼요.',entriesH:'이 날의 기록',noEntries:'아직 추가한 기록이 없어요.',delEntry:'기록 삭제',delQ:'삭제?',rmBook:'빼기',
+ progH:'현재 진도',progP:'어디까지 읽었나요? (선택)',bookW:'책',chW:'장',setProg:'진도 넣기',noProg:'휠로 책과 장을 고르고 진도 넣기를 누르세요.',progFmt:(b,n)=>`${b} ${n}장`,chFmt:n=>`${n}장`,cShort:n=>`${n}장`,mShort:n=>`${n}분`,books:'읽은 책',ot:'구약',nt:'신약',add:'선택',noBooks:'휠을 돌려 책을 고르고 선택을 누르세요.',addRec:'기록 추가',added:'추가됐어요',hint:'기록 추가를 눌러야 저장돼요.',entriesH:'이 날의 기록',noEntries:'아직 추가한 기록이 없어요.',delEntry:'기록 삭제',delQ:'삭제?',rmBook:'빼기',
  thisWeek:'이번 주',noTeamYet:'아직 팀 없음',teamName:n=>`${n} 팀`,notOnTeam:'아직 팀에 속해 있지 않아요. 관리자가 추가해 줄 거예요.',
  ppl:n=>`${n}명`,noRec:'최근 7일 동안 기록이 없어요.',cheeredBy:'응원: ',you:' (나)',heart:'하트',thumb:'좋아요',
  period:{week:'이번 주',month:'이번 달',all:'전체'},metric:{c:'장 수',m:'기도 시간'},bL:'성경',pL:'기도',by:{per:'1인당',tot:'팀 합계'},
@@ -180,7 +182,7 @@ en:{title:'Bible and prayer tracker',sub:'Tap to log today. Cheer your team.',ta
  loginH:"What's your name?",loginP:'Type the name you used before to pick up your records. A new name starts a new account.',namePh:'Your name',cont:'Continue',
  as:n=>`Logged in as <b>${n}</b>`,notYou:'Not you?',days:['Today','Yesterday','2 days ago'],
  bible:'Bible',chRead:'Chapters read',chapters:'chapters',prayer:'Prayer',minPrayed:'Minutes prayed',minutes:'minutes',
- books:'Books read',ot:'Old Testament',nt:'New Testament',add:'Select',noBooks:'Spin a wheel to a book and tap Select.',addRec:'Add record',added:'Added',hint:'Tap Add record to save.',entriesH:'Records for this day',noEntries:'Nothing added yet.',delEntry:'Delete record',delQ:'Delete?',rmBook:'Remove',
+ progH:'Where you are',progP:'How far have you read? (optional)',bookW:'Book',chW:'Chapter',setProg:'Set progress',noProg:'Pick a book and chapter, then tap Set progress.',progFmt:(b,n)=>`${b} ${n}`,chFmt:n=>`${n}`,cShort:n=>`${n} ch`,mShort:n=>`${n} min`,books:'Books read',ot:'Old Testament',nt:'New Testament',add:'Select',noBooks:'Spin a wheel to a book and tap Select.',addRec:'Add record',added:'Added',hint:'Tap Add record to save.',entriesH:'Records for this day',noEntries:'Nothing added yet.',delEntry:'Delete record',delQ:'Delete?',rmBook:'Remove',
  thisWeek:'This week',noTeamYet:'Not on a team yet',teamName:n=>`Team ${n}`,notOnTeam:"You're not on a team yet. An admin will add you.",
  ppl:n=>`${n} people`,noRec:'No records in the last 7 days yet.',cheeredBy:'Cheered by ',you:' (you)',heart:'Heart',thumb:'Thumbs up',
  period:{week:'This week',month:'This month',all:'All time'},metric:{c:'Chapters',m:'Prayer minutes'},bL:'Bible',pL:'Prayer',by:{per:'Per person',tot:'Team total'},
@@ -192,7 +194,7 @@ en:{title:'Bible and prayer tracker',sub:'Tap to log today. Cheer your team.',ta
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const THUMB='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 10h4v11H2zM8 21h9.3c1 0 1.8-.7 2-1.6l1.6-7.4c.3-1.2-.7-2.3-1.9-2.3H14l.9-4.4c.2-1-.5-2-1.5-2.2l-.6-.1L8 9.6z"/></svg>';
 const LS='bpt.person',LSL='bpt.lang';
-const S={db:null,user:null,cuid:null,me:null,owner:false,people:{},logs:{},cheers:{},teams:{},assign:{},admins:[],ready:{},tab:'ranks',day:0,form:{c:0,m:0,b:[]},delE:null,period:'week',metric:'c',by:'per',draft:{},cdraft:{},open:null,confirmDel:null,picking:null,busy:false,lang:'ko',wheel:{ot:0,nt:0},spinUntil:0,reports:{},rep:{text:'',shot:''},prevTab:'ranks',shots:{},repDel:null};
+const S={db:null,user:null,cuid:null,me:null,owner:false,people:{},logs:{},cheers:{},teams:{},assign:{},admins:[],ready:{},tab:'ranks',day:0,form:{c:0,m:0,b:[]},delE:null,period:'week',metric:'c',by:'per',draft:{},cdraft:{},open:null,confirmDel:null,picking:null,busy:false,lang:'ko',wheel:{bk:0,ch:0},wInit:false,spinUntil:0,reports:{},rep:{text:'',shot:''},prevTab:'ranks',shots:{},repDel:null};
 try{S.me=localStorage.getItem(LS)||null;const l=localStorage.getItem(LSL);if(l==='en'||l==='ko')S.lang=l}catch(e){}
 const T=()=>L[S.lang];
 const bookName=i=>BOOKS[S.lang][i]||'';
@@ -212,9 +214,12 @@ const people=()=>Object.keys(S.people);
 const byName=(a,b)=>nameOf(a).localeCompare(nameOf(b),T().locale);
 
 const cleanB=b=>Array.isArray(b)?[...new Set(b.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<66))]:[];
-function rec(u,day){const b=S.logs[u]?.d?.[day]||{};return{c:num(b.c),m:num(b.m),b:cleanB(b.b)}}
-function entries(day){const cur=S.logs[S.me]?.d?.[day];if(!cur)return[];if(Array.isArray(cur.e))return cur.e.filter(x=>x&&typeof x==='object').map(x=>({c:num(x.c),m:num(x.m),b:cleanB(x.b),at:Number.isFinite(Number(x.at))?Number(x.at):0}));const r=rec(S.me,day);return(r.c||r.m||r.b.length)?[{...r,at:0}]:[]}
-function sumE(es){const b=[];es.forEach(x=>x.b.forEach(i=>{if(!b.includes(i))b.push(i)}));return{c:es.reduce((s,x)=>s+x.c,0),m:es.reduce((s,x)=>s+x.m,0),b,e:es}}
+const cleanP=p=>p&&Number.isInteger(Number(p.k))&&Number(p.k)>=0&&Number(p.k)<66&&Number(p.n)>=1&&Number(p.n)<=CHN[Number(p.k)]?{k:Number(p.k),n:Number(p.n)}:null;
+function rec(u,day){const b=S.logs[u]?.d?.[day]||{};return{c:num(b.c),m:num(b.m),b:cleanB(b.b),p:cleanP(b.p)}}
+function lastProg(u){const ds=days(u).sort().reverse();for(const d of ds){const p=rec(u,d).p;if(p)return p}return null}
+function recLine(x){const t=T(),a=[];if(x.c)a.push(t.cShort(x.c));if(x.p)a.push(t.progFmt(bookName(x.p.k),x.p.n));if(x.m)a.push(t.mShort(x.m));if(!x.p&&x.b&&x.b.length)a.push(x.b.map(bookName).join(', '));return a.join(' / ')}
+function entries(day){const cur=S.logs[S.me]?.d?.[day];if(!cur)return[];if(Array.isArray(cur.e))return cur.e.filter(x=>x&&typeof x==='object').map(x=>({c:num(x.c),m:num(x.m),b:cleanB(x.b),p:cleanP(x.p),at:Number.isFinite(Number(x.at))?Number(x.at):0}));const r=rec(S.me,day);return(r.c||r.m||r.b.length)?[{...r,at:0}]:[]}
+function sumE(es){const b=[];es.forEach(x=>x.b.forEach(i=>{if(!b.includes(i))b.push(i)}));let p=null,pa=-1;es.forEach(x=>{if(x.p&&x.at>=pa){p=x.p;pa=x.at}});const o={c:es.reduce((s,x)=>s+x.c,0),m:es.reduce((s,x)=>s+x.m,0),b,e:es.map(x=>{const y={c:x.c,m:x.m,b:x.b,at:x.at};if(x.p)y.p=x.p;return y})};o.p=p;return o}
 function days(u){const s=new Set(Object.keys(S.logs[u]?.d||{}));return[...s].filter(k=>/^\d{4}-\d\d-\d\d$/.test(k))}
 function from(){const n=new Date();if(S.period==='week')return key(ago(n.getDay()));if(S.period==='month')return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-01';return''}
 function total(u,f,metric){let t=0;const today=key(new Date());for(const k of days(u))if(k>=f&&k<=today)t+=rec(u,k)[metric];return t}
@@ -233,11 +238,11 @@ async function login(){
     let pid=findPerson(name),isNew=false;
     if(!pid){pid=await createPerson(name);isNew=true}
     if(S.ownerReady&&!S.ownerId){await S.db.doc('config/owner').set({id:pid});S.ownerId=pid}
-    S.me=pid;S.form={c:0,m:0,b:[]};S.cdraft={};try{localStorage.setItem(LS,pid)}catch(e){}
+    S.me=pid;S.form={c:0,m:0,p:null};S.wInit=false;S.cdraft={};try{localStorage.setItem(LS,pid)}catch(e){}
     S.tab='ranks';toast(isNew?T().welcome(name):T().back(nameOf(pid)));
   }catch(e){fail(e)}finally{S.busy=false;render()}
 }
-function logout(){S.me=null;S.form={c:0,m:0,b:[]};S.cdraft={};try{localStorage.removeItem(LS)}catch(e){}render()}
+function logout(){S.me=null;S.form={c:0,m:0,p:null};S.wInit=false;S.cdraft={};try{localStorage.removeItem(LS)}catch(e){}render()}
 
 /* writes */
 let lw=false;
@@ -251,10 +256,10 @@ async function writeDay(day,es){
   if(S.logs[S.me])await ref.update({d:{[day]:o}});else await ref.set({d:{[day]:o}});
 }
 async function saveEntry(){
-  const f=S.form;if(lw||!loggedIn()||!S.ready.logs||(!f.c&&!f.m&&!f.b.length))return;
-  const day=key(ago(S.day)),es=entries(day);es.push({c:f.c,m:f.m,b:[...f.b],at:Date.now()});
+  const f=S.form;if(lw||!loggedIn()||!S.ready.logs||(!f.c&&!f.m&&!f.p))return;
+  const day=key(ago(S.day)),es=entries(day);es.push({c:f.c,m:f.m,b:[],p:f.p?{...f.p}:null,at:Date.now()});
   lw=true;
-  try{await writeDay(day,es);S.form={c:0,m:0,b:[]};toast(T().added)}catch(e){fail(e)}finally{lw=false;render()}
+  try{await writeDay(day,es);S.form={c:0,m:0,p:null};toast(T().added)}catch(e){fail(e)}finally{lw=false;render()}
 }
 async function delEntry(day,i){
   if(lw||!S.ready.logs)return;const es=entries(day);if(i<0||i>=es.length)return;es.splice(i,1);
@@ -281,8 +286,8 @@ const setStatus=t=>{const e=$('#status');if(e)e.textContent=t};
 async function act(fn){try{await fn()}catch(e){fail(e)}}
 
 /* wheel: drag, flick with inertia, snap */
-const W={ot:{pos:0,v:0,raf:0,mode:''},nt:{pos:0,v:0,raf:0,mode:''}};
-const cnt=w=>WH[w][1]-WH[w][0],maxPos=w=>(cnt(w)-1)*IH,cIdx=(w,i)=>Math.max(0,Math.min(cnt(w)-1,i));
+const W={bk:{pos:0,v:0,raf:0,mode:''},ch:{pos:0,v:0,raf:0,mode:''}};
+const cnt=w=>w==='bk'?66:CHN[S.wheel.bk]||1,maxPos=w=>(cnt(w)-1)*IH,cIdx=(w,i)=>Math.max(0,Math.min(cnt(w)-1,i));
 function drawWheel(w){
   const el=document.querySelector(`.wl[data-w="${w}"]`);if(!el)return;
   const p=W[w].pos,tr=el.firstElementChild;tr.style.transform=`translateY(${80-p}px)`;
@@ -292,7 +297,7 @@ function drawWheel(w){
 }
 function setPos(w,p){
   W[w].pos=p;const n=cIdx(w,Math.round(p/IH));
-  if(n!==S.wheel[w]){S.wheel[w]=n;try{navigator.vibrate&&navigator.vibrate(3)}catch(e){}}
+  if(n!==S.wheel[w]){S.wheel[w]=n;try{navigator.vibrate&&navigator.vibrate(3)}catch(e){}if(w==='bk')refreshCh()}
   S.spinUntil=Date.now()+700;drawWheel(w);
 }
 function snapTo(w,i){const o=W[w];o.mode='snap';o.target=cIdx(w,i)*IH;run(w)}
@@ -312,6 +317,9 @@ function run(w){
   o.raf=requestAnimationFrame(step);
 }
 function stopW(o){if(o.raf)cancelAnimationFrame(o.raf);o.raf=0;o.mode=''}
+function chItems(){const t=T();let h='';for(let i=0;i<cnt('ch');i++)h+=`<div class="wi" data-i="${i}">${esc(t.chFmt(i+1))}</div>`;return h}
+function refreshCh(){const o=W.ch;if(o.raf){cancelAnimationFrame(o.raf);o.raf=0;o.mode=''}S.wheel.ch=cIdx('ch',S.wheel.ch);o.pos=S.wheel.ch*IH;const el=document.querySelector('.wl[data-w="ch"] .wt');if(el)el.innerHTML=chItems();drawWheel('ch')}
+function initWheels(){if(S.wInit||!S.ready.logs)return;S.wInit=true;const p=lastProg(S.me);S.wheel.bk=p?p.k:0;S.wheel.ch=p?p.n-1:0;W.bk.pos=S.wheel.bk*IH;W.ch.pos=cIdx('ch',S.wheel.ch)*IH}
 function restoreWheels(){for(const w in W)drawWheel(w)}
 const M=$('#main');
 M.addEventListener('pointerdown',e=>{
@@ -439,12 +447,13 @@ function vLogin(){
   <div class="tb"><input id="login-name" maxlength="30" placeholder="${t.namePh}" autocomplete="name" enterkeyhint="go"><button class="btn" type="submit">${S.busy?'…':t.cont}</button></div></form>`;
 }
 function wheel(w){
-  const t=T(),[a,b]=WH[w];let items='';
-  for(let i=a;i<b;i++)items+=`<div class="wi" data-i="${i-a}">${esc(bookName(i))}</div>`;
-  return`<div class="wcol"><h3>${t[w]}</h3><div class="wheel"><div class="wl" data-w="${w}" tabindex="0" role="listbox" aria-label="${t[w]}"><div class="wt">${items}</div></div></div><button class="btn wadd" data-a="addbook" data-w="${w}">${t.add}</button></div>`;
+  const t=T();let items='';
+  if(w==='bk')for(let i=0;i<66;i++)items+=`<div class="wi" data-i="${i}">${esc(bookName(i))}</div>`;else items=chItems();
+  const lab=w==='bk'?t.bookW:t.chW;
+  return`<div class="wcol ${w}"><h3>${lab}</h3><div class="wheel"><div class="wl" data-w="${w}" tabindex="0" role="listbox" aria-label="${lab}"><div class="wt">${items}</div></div></div></div>`;
 }
 function vLog(){
-  const t=T(),day=key(ago(S.day)),r=S.form,es=entries(day),empty=!r.c&&!r.m&&!r.b.length;
+  initWheels();const t=T(),day=key(ago(S.day)),r=S.form,es=entries(day),empty=!r.c&&!r.m&&!r.p;
   const wk=key(ago(new Date().getDay()));
   const wc=days(S.me).filter(k=>k>=wk).reduce((s,k)=>s+rec(S.me,k).c,0),wm=days(S.me).filter(k=>k>=wk).reduce((s,k)=>s+rec(S.me,k).m,0);
   const tm=teamOf(S.me);
@@ -457,14 +466,16 @@ function vLog(){
     <div class="row"><button class="rb minus" data-a="b" data-f="m" data-v="-5" aria-label="-5">−</button><div class="big" id="v-m">${r.m}<span>${t.minutes}</span></div><button class="rb plus" data-a="b" data-f="m" data-v="5" aria-label="+5">+</button></div>
     <div class="quick">${[10,15,30].map(n=>`<button data-a="b" data-f="m" data-v="${n}">+${n}</button>`).join('')}</div></section>
   </div>
-  <section class="ctr" style="margin-top:14px"><h2>${t.books}</h2>
-   <div class="bchips">${r.b.map(i=>`<span class="mchip">${esc(bookName(i))}<button data-a="rmbook" data-v="${i}" aria-label="${t.rmBook} ${esc(bookName(i))}">×</button></span>`).join('')||`<small>${t.noBooks}</small>`}</div>
-   <div class="wheels">${wheel('ot')}${wheel('nt')}</div>
+  <section class="ctr" style="margin-top:14px"><h2>${t.progH}</h2><small>${t.progP}</small>
+   <div class="bchips">${r.p?`<span class="mchip">${esc(t.progFmt(bookName(r.p.k),r.p.n))}<button data-a="rmprog" aria-label="${t.rmBook}">×</button></span>`:`<small>${t.noProg}</small>`}</div>
+   <div class="chips" style="margin:10px 0 0">${['ot','nt'].map(x=>`<button class="chip" data-a="jump" data-v="${x}" aria-pressed="${(S.wheel.bk>=39)===(x==='nt')}">${t[x]}</button>`).join('')}</div>
+   <div class="wheels prog">${wheel('bk')}${wheel('ch')}</div>
+   <button class="btn wadd" data-a="setprog">${t.setProg}</button>
   </section>
   <button class="btn save" data-a="save" ${empty||lw?'disabled':''}>${t.addRec}</button>
   ${empty?'':`<p class="hint">${t.hint}</p>`}
   <h2 class="sec">${t.entriesH}</h2>
-  ${es.map((x,i)=>`<div class="card erow"><span>${x.c} ${t.chapters} · ${x.m} ${t.minutes}${x.b.length?'<br><small>'+esc(x.b.map(bookName).join(', '))+'</small>':''}</span><button class="ghost danger" data-a="delE" data-v="${i}" aria-label="${t.delEntry}">${S.delE===day+'#'+i?t.delQ:'×'}</button></div>`).join('')||`<p class="note">${t.noEntries}</p>`}
+  ${es.map((x,i)=>`<div class="card erow"><span>${esc(recLine(x))}</span><button class="ghost danger" data-a="delE" data-v="${i}" aria-label="${t.delEntry}">${S.delE===day+'#'+i?t.delQ:'×'}</button></div>`).join('')||`<p class="note">${t.noEntries}</p>`}
   <div class="week"><div>${t.thisWeek} <b>${wc}</b> ${t.chapters}</div><div><b>${wm}</b> ${t.minutes}</div><div>${tm?esc(t.teamName(S.teams[tm].name)):t.noTeamYet}</div></div>`;
 }
 function vTeam(){
@@ -477,12 +488,11 @@ function vTeam(){
   for(let i=0;i<7;i++){
     const d=key(ago(i)),lab=i<2?t.days[i]:ago(i).toLocaleDateString(t.locale,{weekday:'long'});
     for(const u of mates){
-      const r=rec(u,d);if(!r.c&&!r.m&&!r.b.length)continue;
+      const r=rec(u,d);if(!r.c&&!r.m&&!r.b.length&&!r.p)continue;
       const hs=cheerers(u,d,'h'),ts=cheerers(u,d,'t'),mine=u===S.me;
       const by=[...new Set([...hs,...ts])].map(nameOf);
       feed+=`<div class="card"><div class="who"><span class="av" style="background:${colorOf(u)}">${esc(initials(u))}</span><div><b>${esc(nameOf(u))}${mine?t.you:''}</b><small>${esc(lab)}</small></div></div>
-      <div class="stats">${r.c} <span>${t.chapters}</span> · ${r.m} <span>${t.minutes}</span></div>
-      ${r.b.length?`<div class="bk">${esc(r.b.map(bookName).join(', '))}</div>`:''}
+      <div class="stats">${esc(recLine(r))}</div>
       <div class="cheer"><button class="cb" data-a="ch" data-u="${esc(u)}" data-d="${d}" data-k="h" aria-pressed="${!mine&&hs.includes(S.me)}" ${mine?'disabled':''} aria-label="${t.heart}">${HEART}${hs.length}</button>
       <button class="cb" data-a="ch" data-u="${esc(u)}" data-d="${d}" data-k="t" aria-pressed="${!mine&&ts.includes(S.me)}" ${mine?'disabled':''} aria-label="${t.thumb}">${THUMB}${ts.length}</button></div>
       ${by.length?`<div class="by">${t.cheeredBy}${esc(by.join(', '))}</div>`:''}</div>`;
@@ -534,14 +544,15 @@ $('#main').addEventListener('focusout',()=>setTimeout(()=>{if(render.pending&&!(
 $('#main').addEventListener('change',e=>{if(e.target.id==='rep-file'){S.rep.text=$('#rep-text')?.value||S.rep.text;repPick(e.target.files&&e.target.files[0]);e.target.value=''}});
 $('#main').addEventListener('input',e=>{if(e.target.id==='rep-text')S.rep.text=e.target.value});
 $('#main').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='login-form')login();if(e.target.id==='name-form')rename()});
-$('#main').addEventListener('keydown',e=>{const el=e.target;if(!el.classList||!el.classList.contains('wl'))return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();snapTo(el.dataset.w,S.wheel[el.dataset.w]+d)}else if(e.key==='Enter'){e.preventDefault();addBook(el.dataset.w)}});
-function addBook(w){if(!loggedIn())return;const i=WH[w][0]+S.wheel[w];if(!S.form.b.includes(i))S.form.b.push(i);render()}
+$('#main').addEventListener('keydown',e=>{const el=e.target;if(!el.classList||!el.classList.contains('wl'))return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const w=el.dataset.w,o=W[w],base=o.mode==='snap'?Math.round(o.target/IH):S.wheel[w];snapTo(w,base+d)}else if(e.key==='Enter'){e.preventDefault();setProg()}});
+function setProg(){if(!loggedIn())return;S.form.p={k:S.wheel.bk,n:cIdx('ch',S.wheel.ch)+1};render()}
 $('#main').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||!S.db)return;const a=b.dataset.a,v=b.dataset.v,u=b.dataset.u;
   if(a==='logout')return logout();
   if(!loggedIn())return;
-  if(a==='addbook')return addBook(b.dataset.w);
-  if(a==='rmbook'){const i=Number(v);S.form.b=S.form.b.filter(x=>x!==i);return render()}
+  if(a==='setprog')return setProg();
+  if(a==='rmprog'){S.form.p=null;return render()}
+  if(a==='jump'){const k=v==='nt'?39:0;S.wheel.bk=k;W.bk.pos=k*IH;S.wheel.ch=0;W.ch.pos=0;return render()}
   if(a==='save')return saveEntry();
   if(a==='delE'){const d=key(ago(S.day)),k=d+'#'+v;if(S.delE!==k){S.delE=k;return render()}return delEntry(d,Number(v))}
   if(a==='b')return bump(b.dataset.f,Number(v));
