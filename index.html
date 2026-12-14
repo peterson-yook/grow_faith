@@ -81,6 +81,16 @@ h2.sec{font-size:22px;margin:22px 0 10px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
 .tb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tb input{font:600 16px Inter,sans-serif;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;flex:1 1 160px}
+.rep{border:2px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px}
+.rh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rh .by{margin:0}
+.st{margin-left:auto;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--card);color:var(--wine2)}
+.st.ok{color:var(--mut)}
+.rt{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.ra{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.shot{display:block;max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+#rep-text{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.pick{display:inline-flex;align-items:center;cursor:pointer}
 .btn{background:var(--wine);color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
 .ghost{border:2px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600}
 .danger{color:#c0392b}
@@ -131,6 +141,7 @@ h2.sec{font-size:22px;margin:22px 0 10px}
 <button role="tab" data-tab="log" aria-selected="false">My day</button>
 <button role="tab" data-tab="team" aria-selected="false">My team</button>
 <button role="tab" data-tab="profile" aria-selected="false">Profile</button>
+<button role="tab" data-tab="help" aria-selected="false">Support</button>
 <button role="tab" data-tab="admin" aria-selected="false" hidden>Admin</button>
 </nav></div></header>
 <main class="wrap" id="main"><p class="note">불러오는 중…</p></main>
@@ -150,7 +161,7 @@ ko:['창세기','출애굽기','레위기','민수기','신명기','여호수아
 en:['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Songs','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation']};
 const WH={ot:[0,39],nt:[39,66]},IH=40;
 const L={
-ko:{title:'성경·기도 기록',sub:'탭으로 오늘을 기록하고 팀을 응원하세요.',tabs:{log:'나의 하루',team:'우리 팀',ranks:'순위',profile:'프로필',admin:'관리'},profH:'내 이름',profP:'이름을 바꾸면 다음부터 새 이름으로 로그인해요. 기록과 팀은 그대로예요.',saveName:'저장',nameTaken:'이미 다른 사람이 쓰는 이름이에요.',nameSaved:'이름을 바꿨어요',logoutB:'로그아웃',other:'EN',locale:'ko-KR',
+ko:{title:'성경·기도 기록',sub:'탭으로 오늘을 기록하고 팀을 응원하세요.',tabs:{log:'나의 하루',team:'우리 팀',ranks:'순위',profile:'프로필',help:'고객센터',admin:'관리'},profH:'내 이름',hlpH:'문제 신고',hlpP:'불편한 점이나 오류를 알려주세요. 관리자에게 전달돼요.',hlpPh:'어떤 문제가 있었나요?',hlpCap:'방금 화면 캡처',hlpPick:'사진 첨부',hlpRm:'사진 빼기',hlpSend:'보내기',hlpSent:'보냈어요. 고마워요!',hlpNeed:'내용이나 사진을 넣어 주세요.',hlpCapping:'캡처하는 중…',hlpCapFail:'캡처가 안 됐어요. 사진 첨부를 써 주세요.',hlpMine:'내가 보낸 신고',hlpInbox:'받은 신고',hlpOpen:'확인 중',hlpDone:'해결됨',hlpMarkDone:'해결됨으로',hlpReopen:'다시 열기',hlpShow:'사진 보기',hlpDel:'삭제',hlpDelSure:'정말 삭제',hlpNone:'아직 없어요.',hlpPhoto:'사진 있음',hlpFrom:'화면: ',profP:'이름을 바꾸면 다음부터 새 이름으로 로그인해요. 기록과 팀은 그대로예요.',saveName:'저장',nameTaken:'이미 다른 사람이 쓰는 이름이에요.',nameSaved:'이름을 바꿨어요',logoutB:'로그아웃',other:'EN',locale:'ko-KR',
  loading:'불러오는 중…',signin:'저장된 데이터에 연결할 수 없어요.',unreach:'저장된 데이터에 연결할 수 없어요.',
  loginH:'이름을 입력하세요',loginP:'전에 쓴 이름을 넣으면 기록이 이어져요. 처음 쓰는 이름이면 새 계정이 만들어져요.',namePh:'이름',cont:'계속',
  as:n=>`<b>${n}</b>님으로 로그인됨`,notYou:'본인이 아닌가요?',days:['오늘','어제','그저께'],
@@ -164,7 +175,7 @@ ko:{title:'성경·기도 기록',sub:'탭으로 오늘을 기록하고 팀을 �
  peopleH:'사람',peopleNote:'이름으로 로그인한 모든 사람이에요.',adminNote:' 관리자 버튼으로 권한을 주거나 뺄 수 있어요.',adminBtn:'관리자',none:'없음',noOne:'아직 아무도 없어요.',rm:n=>`${n}님을 팀에서 빼기`,teamNameAria:'팀 이름',
  denied:'저장할 수 없어요. 페이지 주인에게 편집자로 공유해 달라고 하세요.',full:'저장 공간이 가득 찼어요.',retry:'저장하지 못했어요. 다시 해 주세요.',welcome:n=>`${n}님, 환영해요!`,back:n=>`${n}님, 다시 오셨네요!`,saving:'저장 중…',saved:'저장됨',
  preset:['겨자씨','올리브','백향목','포도나무','무화과','종려나무','백합','목자','등불','반석'],member:'멤버'},
-en:{title:'Bible and prayer tracker',sub:'Tap to log today. Cheer your team.',tabs:{log:'My day',team:'My team',ranks:'Rankings',profile:'Profile',admin:'Admin'},profH:'Your name',profP:'After a change, log in with the new name. Your records and team stay the same.',saveName:'Save',nameTaken:'Someone else already uses that name.',nameSaved:'Name changed',logoutB:'Log out',other:'한국어',locale:'en-US',
+en:{title:'Bible and prayer tracker',sub:'Tap to log today. Cheer your team.',tabs:{log:'My day',team:'My team',ranks:'Rankings',profile:'Profile',help:'Support',admin:'Admin'},profH:'Your name',hlpH:'Report a problem',hlpP:'Tell us what went wrong. It goes to the admins.',hlpPh:'What happened?',hlpCap:'Capture last screen',hlpPick:'Attach photo',hlpRm:'Remove photo',hlpSend:'Send',hlpSent:'Sent. Thank you!',hlpNeed:'Add a comment or a photo.',hlpCapping:'Capturing…',hlpCapFail:"Couldn't capture. Use Attach photo.",hlpMine:'My reports',hlpInbox:'Reports received',hlpOpen:'Open',hlpDone:'Solved',hlpMarkDone:'Mark solved',hlpReopen:'Reopen',hlpShow:'Show photo',hlpDel:'Delete',hlpDelSure:'Tap to delete',hlpNone:'None yet.',hlpPhoto:'Photo',hlpFrom:'Screen: ',profP:'After a change, log in with the new name. Your records and team stay the same.',saveName:'Save',nameTaken:'Someone else already uses that name.',nameSaved:'Name changed',logoutB:'Log out',other:'한국어',locale:'en-US',
  loading:'Loading…',signin:"Saved data can't be reached right now.",unreach:"Saved data can't be reached right now.",
  loginH:"What's your name?",loginP:'Type the name you used before to pick up your records. A new name starts a new account.',namePh:'Your name',cont:'Continue',
  as:n=>`Logged in as <b>${n}</b>`,notYou:'Not you?',days:['Today','Yesterday','2 days ago'],
@@ -181,7 +192,7 @@ en:{title:'Bible and prayer tracker',sub:'Tap to log today. Cheer your team.',ta
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const THUMB='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 10h4v11H2zM8 21h9.3c1 0 1.8-.7 2-1.6l1.6-7.4c.3-1.2-.7-2.3-1.9-2.3H14l.9-4.4c.2-1-.5-2-1.5-2.2l-.6-.1L8 9.6z"/></svg>';
 const LS='bpt.person',LSL='bpt.lang';
-const S={db:null,user:null,cuid:null,me:null,owner:false,people:{},logs:{},cheers:{},teams:{},assign:{},admins:[],ready:{},tab:'ranks',day:0,form:{c:0,m:0,b:[]},delE:null,period:'week',metric:'c',by:'per',draft:{},cdraft:{},open:null,confirmDel:null,picking:null,busy:false,lang:'ko',wheel:{ot:0,nt:0},spinUntil:0};
+const S={db:null,user:null,cuid:null,me:null,owner:false,people:{},logs:{},cheers:{},teams:{},assign:{},admins:[],ready:{},tab:'ranks',day:0,form:{c:0,m:0,b:[]},delE:null,period:'week',metric:'c',by:'per',draft:{},cdraft:{},open:null,confirmDel:null,picking:null,busy:false,lang:'ko',wheel:{ot:0,nt:0},spinUntil:0,reports:{},rep:{text:'',shot:''},prevTab:'ranks',shots:{},repDel:null};
 try{S.me=localStorage.getItem(LS)||null;const l=localStorage.getItem(LSL);if(l==='en'||l==='ko')S.lang=l}catch(e){}
 const T=()=>L[S.lang];
 const bookName=i=>BOOKS[S.lang][i]||'';
@@ -348,16 +359,65 @@ function header(){
 }
 function render(){
   const a=document.activeElement;
-  if(a&&a.tagName==='INPUT'&&$('#main').contains(a)&&a.value){render.pending=true;return}
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&$('#main').contains(a)&&a.value){render.pending=true;return}
   if(S.tab==='admin'&&!isAdmin())S.tab='log';
   header();
   const t=T();let h;
   if(S.fatal)h=`<p class="note">${esc(t[S.fatal])}</p>`;
   else if(!S.ready.people)h=`<p class="note">${esc(S.warn?t.unreach:t.loading)}</p>`;
   else if(!loggedIn())h=vLogin();
-  else h=(S.warn?`<p class="note">${esc(t.unreach)}</p>`:'')+`<div class="who-bar"><span>${t.as(esc(nameOf(S.me)))}</span><button class="ghost" data-a="logout">${t.notYou}</button></div>`+({log:vLog,team:vTeam,ranks:vRanks,profile:vProfile,admin:vAdmin}[S.tab])();
+  else h=(S.warn?`<p class="note">${esc(t.unreach)}</p>`:'')+`<div class="who-bar"><span>${t.as(esc(nameOf(S.me)))}</span><button class="ghost" data-a="logout">${t.notYou}</button></div>`+({log:vLog,team:vTeam,ranks:vRanks,profile:vProfile,help:vHelp,admin:vAdmin}[S.tab])();
   $('#main').innerHTML=h;
   restoreWheels();
+}
+function vHelp(){
+  const t=T(),fmt=at=>{try{return new Date(at).toLocaleString(t.locale,{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return''}};
+  const list=Object.entries(S.reports).map(([id,r])=>({id,...r})).filter(r=>r&&typeof r.at==='number').sort((a,b)=>b.at-a.at);
+  const item=(r,adm)=>{const done=r.status==='done';const shot=r.shot&&S.shots[r.shot];
+    return`<div class="rep"><div class="rh"><b>${adm?esc(nameOf(r.by)):''}</b><span class="by">${fmt(r.at)}${r.tab&&adm?' · '+t.hlpFrom+esc(t.tabs[r.tab]||r.tab):''}</span><span class="st ${done?'ok':''}">${done?t.hlpDone:t.hlpOpen}</span></div>
+    ${r.text?`<p class="rt">${esc(r.text)}</p>`:''}
+    ${r.shot?(shot?`<img class="shot" src="${esc(shot)}" alt="">`:`<button class="ghost" data-a="shotshow" data-v="${esc(r.id)}">${t.hlpShow}</button>`):''}
+    ${adm?`<div class="ra"><button class="ghost" data-a="repst" data-v="${esc(r.id)}">${done?t.hlpReopen:t.hlpMarkDone}</button><button class="ghost" data-a="repdel" data-v="${esc(r.id)}">${S.repDel===r.id?t.hlpDelSure:t.hlpDel}</button></div>`:''}</div>`};
+  let h=`<section class="ctr"><h2>${t.hlpH}</h2><p class="by" style="margin:6px 0 12px">${t.hlpP}</p>
+  <textarea id="rep-text" maxlength="1000" rows="4" placeholder="${esc(t.hlpPh)}" aria-label="${esc(t.hlpH)}">${esc(S.rep.text)}</textarea>
+  ${S.rep.shot?`<img class="shot" src="${esc(S.rep.shot)}" alt=""><button class="ghost" data-a="reprm">${t.hlpRm}</button>`:''}
+  <div class="ra"><button class="ghost" data-a="repcap">${t.hlpCap}</button><label class="ghost pick">${t.hlpPick}<input type="file" accept="image/*" id="rep-file" hidden></label></div>
+  <button class="btn" data-a="repsend" style="width:100%;margin-top:10px">${t.hlpSend}</button></section>`;
+  const mine=list.filter(r=>r.by===S.me);
+  h+=`<h2 class="sec">${t.hlpMine}</h2>`+(mine.map(r=>item(r,false)).join('')||`<p class="note">${t.hlpNone}</p>`);
+  if(isAdmin())h+=`<h2 class="sec">${t.hlpInbox} (${list.filter(r=>r.status!=='done').length})</h2>`+(list.map(r=>item(r,true)).join('')||`<p class="note">${t.hlpNone}</p>`);
+  return h;
+}
+function shrink(src){return new Promise((res,rej)=>{
+  const draw=(img,w,h)=>{let q=.62,k=Math.min(1,600/w,1400/h),c,out;
+    for(let i=0;i<5;i++){c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<450000)break;k*=.75;q=Math.max(.4,q-.08)}
+    out.length<590000?res(out):rej(new Error('big'))};
+  if(src instanceof HTMLCanvasElement)return draw(src,src.width,src.height);
+  const img=new Image();img.onload=()=>draw(img,img.naturalWidth,img.naturalHeight);img.onerror=rej;img.src=src;
+})}
+let h2c=null;
+function loadH2C(){if(window.html2canvas)return Promise.resolve();if(h2c)return h2c;h2c=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';s.onload=res;s.onerror=()=>{h2c=null;rej()};document.head.appendChild(s)});return h2c}
+async function repCapture(){
+  const t=T();S.rep.text=($('#rep-text')?.value||S.rep.text);toast(t.hlpCapping);
+  try{await loadH2C()}catch(e){toast(t.hlpCapFail);return}
+  S.tab=S.prevTab&&S.prevTab!=='help'?S.prevTab:'ranks';render();$('#toast').classList.remove('on');
+  await new Promise(r=>setTimeout(r,250));
+  try{const c=await window.html2canvas(document.body,{scale:Math.min(1,600/Math.max(1,innerWidth))*Math.min(2,devicePixelRatio||1),logging:false,useCORS:true,backgroundColor:getComputedStyle(document.body).backgroundColor||'#fff',height:Math.min(document.body.scrollHeight,innerHeight*2),windowHeight:innerHeight});
+    S.rep.shot=await shrink(c);S.rep.tab=S.tab}catch(e){toast(t.hlpCapFail)}
+  S.tab='help';render();
+}
+async function repPick(file){
+  if(!file)return;try{const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(file)});S.rep.shot=await shrink(url);render()}catch(e){toast(T().retry)}
+}
+async function repSend(){
+  const t=T(),text=($('#rep-text')?.value||'').trim().slice(0,1000);S.rep.text=text;
+  if(!loggedIn()||S.busy)return;if(!text&&!S.rep.shot){toast(t.hlpNeed);return}
+  S.busy=true;const rid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  try{
+    let shot='';if(S.rep.shot){shot=rid;await S.db.putShot(shot,S.rep.shot);S.shots[shot]=S.rep.shot}
+    await S.db.doc('reports/'+rid).set({by:S.me,text,shot,tab:S.rep.tab||S.prevTab||'',at:Date.now(),status:'open',ua:String(navigator.userAgent||'').slice(0,160)});
+    S.rep={text:'',shot:''};const ta=$('#rep-text');if(ta)ta.value='';toast(t.hlpSent);
+  }catch(e){fail(e)}finally{S.busy=false;render()}
 }
 function vProfile(){
   const t=T();
@@ -468,9 +528,11 @@ function vAdmin(){
 }
 
 /* events */
-document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;S.tab=b.dataset.tab;render()});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;if(b.dataset.tab==='help'&&S.tab!=='help')S.prevTab=S.tab;S.tab=b.dataset.tab;render()});
 $('#lang').addEventListener('click',()=>{S.lang=S.lang==='ko'?'en':'ko';try{localStorage.setItem(LSL,S.lang)}catch(e){}render()});
-$('#main').addEventListener('focusout',()=>setTimeout(()=>{if(render.pending&&!(document.activeElement&&document.activeElement.tagName==='INPUT')){render.pending=false;render()}},0));
+$('#main').addEventListener('focusout',()=>setTimeout(()=>{if(render.pending&&!(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))){render.pending=false;render()}},0));
+$('#main').addEventListener('change',e=>{if(e.target.id==='rep-file'){S.rep.text=$('#rep-text')?.value||S.rep.text;repPick(e.target.files&&e.target.files[0]);e.target.value=''}});
+$('#main').addEventListener('input',e=>{if(e.target.id==='rep-text')S.rep.text=e.target.value});
 $('#main').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='login-form')login();if(e.target.id==='name-form')rename()});
 $('#main').addEventListener('keydown',e=>{const el=e.target;if(!el.classList||!el.classList.contains('wl'))return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();snapTo(el.dataset.w,S.wheel[el.dataset.w]+d)}else if(e.key==='Enter'){e.preventDefault();addBook(el.dataset.w)}});
 function addBook(w){if(!loggedIn())return;const i=WH[w][0]+S.wheel[w];if(!S.form.b.includes(i))S.form.b.push(i);render()}
@@ -485,6 +547,12 @@ $('#main').addEventListener('click',e=>{
   if(a==='b')return bump(b.dataset.f,Number(v));
   if(a==='day'){S.day=Number(v);S.delE=null;return render()}
   if(a==='ch')return cheer(u,b.dataset.d,b.dataset.k);
+  if(a==='repcap')return repCapture();
+  if(a==='reprm'){S.rep.text=$('#rep-text')?.value||'';S.rep.shot='';return render()}
+  if(a==='repsend')return repSend();
+  if(a==='shotshow'){const r=S.reports[v];if(!r||!r.shot)return;return S.db.getShot(r.shot).then(img=>{if(img){S.shots[r.shot]=img;render()}else toast(T().retry)},()=>toast(T().retry))}
+  if(a==='repst'&&isAdmin()){const r=S.reports[v];if(!r)return;return act(()=>S.db.doc('reports/'+v).update({status:r.status==='done'?'open':'done'}))}
+  if(a==='repdel'&&isAdmin()){if(S.repDel!==v){S.repDel=v;return render()}const r=S.reports[v];S.repDel=null;return act(async()=>{await S.db.doc('reports/'+v).delete();if(r&&r.shot)await S.db.delShot(r.shot)})}
   if(a==='period'||a==='metric'||a==='by'){S[a]=v;return render()}
   if(a==='open'){S.open=S.open===v?null:v;return render()}
   if(!isAdmin())return;
@@ -542,7 +610,10 @@ function makeDb(){
     onSnapshot:(n,e)=>listen(()=>n(snapDoc(p)),e)});
   const rid=()=>{const a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',u=new Uint32Array(20);crypto.getRandomValues(u);return[...u].map(x=>a[x%62]).join('')};
   schedule(0);
-  return{doc:docRef,collection:c=>({doc:id=>docRef(c+'/'+(id||rid())),
+  const putShot=async(id,img)=>{const r=await fetch('/api/db',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'shot',id,img})});if(!r.ok){const j=await r.json().catch(()=>({}));throw{code:j.code||'server_error'}}};
+  const delShot=id=>fetch('/api/db',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'delshot',id})});
+  const getShot=async id=>{const r=await fetch('/api/db?shot='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok)throw 0;return(await r.json()).img};
+  return{putShot,delShot,getShot,doc:docRef,collection:c=>({doc:id=>docRef(c+'/'+(id||rid())),
     add:async d=>{const r=docRef(c+'/'+rid());await r.set(d);return r},
     onSnapshot:(n,e)=>listen(()=>{const ds=Object.keys(docs).filter(k=>k.startsWith(c+'/')&&k.split('/').length===2).map(snapDoc);n({docs:ds,size:ds.length,empty:!ds.length,metadata:{fromCache:false}})},e)})};
 }
@@ -550,7 +621,7 @@ render();
 (async()=>{
   const db=makeDb();S.db=db;
   S.timer=setTimeout(()=>{S.warn=true;render()},10000);
-  ['people','logs','cheers','teams','assign'].forEach(sub);
+  ['people','logs','cheers','teams','assign','reports'].forEach(sub);
   db.doc('config/admins').onSnapshot(s=>{const ids=s.exists?s.data().ids:[];S.admins=Array.isArray(ids)?ids.map(String):[];soft()},()=>{});
   db.doc('config/owner').onSnapshot(s=>{S.ownerId=s.exists?String(s.data().id||''):'';S.ownerReady=true;soft()},()=>{});
   render();

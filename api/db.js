@@ -8,8 +8,9 @@ const pick = suffixes => { for (const sfx of suffixes) for (const k of Object.ke
 const REST_URL = pick(['KV_REST_API_URL', 'UPSTASH_REDIS_REST_URL']);
 const REST_TOKEN = pick(['KV_REST_API_TOKEN', 'UPSTASH_REDIS_REST_TOKEN']);
 const TCP_URL = [env.REDIS_URL, env.KV_URL, pick(['REDIS_URL', 'KV_URL'])].find(u => u && /^rediss?:\/\//.test(u)) || '';
-const H = 'bpt:docs', V = 'bpt:ver';
-const PATH = /^(people|logs|cheers|teams|assign|config)\/[A-Za-z0-9_-]{1,64}$/;
+const H = 'bpt:docs', V = 'bpt:ver', SH = 'bpt:shots';
+const SHOT_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const PATH = /^(people|logs|cheers|teams|assign|config|reports)\/[A-Za-z0-9_-]{1,64}$/;
 
 async function restPipeline(cmds) {
   const r = await fetch(REST_URL.replace(/\/$/, '') + '/pipeline', {
@@ -76,7 +77,7 @@ async function readBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string') return JSON.parse(req.body);
   let s = '';
-  for await (const c of req) { s += c; if (s.length > 100000) throw new Error('too big'); }
+  for await (const c of req) { s += c; if (s.length > 700000) throw new Error('too big'); }
   return JSON.parse(s || '{}');
 }
 
@@ -84,6 +85,12 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!(REST_URL && REST_TOKEN) && !TCP_URL) return res.status(500).json({ code: 'not_configured', seen: Object.keys(env).filter(k => /REDIS|KV|UPSTASH/i.test(k)) });
   try {
+    if (req.method === 'GET' && req.query && req.query.shot) {
+      const id = String(req.query.shot);
+      if (!SHOT_ID.test(id)) return res.status(400).json({ code: 'invalid_argument' });
+      const [img] = await redis([['HGET', SH, id]]);
+      return res.json({ img: img || null });
+    }
     if (req.method === 'GET') {
       const known = String((req.query && req.query.v) || '');
       const [v] = await redis([['GET', V]]);
@@ -97,7 +104,15 @@ module.exports = async (req, res) => {
       return res.json({ v: String(v2 || 0), docs });
     }
     if (req.method === 'POST') {
-      const { op, path, data } = await readBody(req);
+      const { op, path, data, id, img } = await readBody(req);
+      if (op === 'shot' || op === 'delshot') {
+        if (!SHOT_ID.test(String(id || ''))) return res.status(400).json({ code: 'invalid_argument' });
+        if (op === 'delshot') { await redis([['HDEL', SH, id]]); return res.json({ ok: true }); }
+        if (typeof img !== 'string' || !/^data:image\/(jpeg|png|webp);base64,/.test(img)) return res.status(400).json({ code: 'invalid_argument' });
+        if (img.length > 600000) return res.status(400).json({ code: 'quota_exceeded' });
+        await redis([['HSET', SH, id, img]]);
+        return res.json({ ok: true });
+      }
       if (!PATH.test(String(path || ''))) return res.status(400).json({ code: 'invalid_argument' });
       if (op === 'delete') {
         await redis([['HDEL', H, path], ['INCR', V]]);
