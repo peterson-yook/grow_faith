@@ -459,6 +459,9 @@ function vLog(){
   const tm=teamOf(S.me);
   return`<div class="chips" role="group">${t.days.map((l,i)=>`<button class="chip" data-a="day" data-v="${i}" aria-pressed="${S.day===i}">${l}</button>`).join('')}</div>
   <div class="counters">
+   <section class="ctr"><h2>${t.prayer}</h2><small>${t.minPrayed}</small>
+    <div class="row"><button class="rb minus" data-a="b" data-f="m" data-v="-5" aria-label="-5">−</button><div class="big" id="v-m">${r.m}<span>${t.minutes}</span></div><button class="rb plus" data-a="b" data-f="m" data-v="5" aria-label="+5">+</button></div>
+    <div class="quick">${[10,15,30].map(n=>`<button data-a="b" data-f="m" data-v="${n}">+${n}</button>`).join('')}</div></section>
    <section class="ctr"><h2>${t.bible}</h2><small>${t.chRead}</small>
     <div class="row"><button class="rb minus" data-a="b" data-f="c" data-v="-1" aria-label="-1">−</button><div class="big" id="v-c">${r.c}<span>${t.chapters}</span></div><button class="rb plus" data-a="b" data-f="c" data-v="1" aria-label="+1">+</button></div>
     <div class="quick">${[1,3,5].map(n=>`<button data-a="b" data-f="c" data-v="${n}">+${n}</button>`).join('')}</div></section>
@@ -468,9 +471,6 @@ function vLog(){
     <div class="wheels prog">${wheel('bk')}${wheel('ch')}</div>
     <button class="btn wadd" data-a="setprog">${t.setProg}</button>
    </section>
-   <section class="ctr"><h2>${t.prayer}</h2><small>${t.minPrayed}</small>
-    <div class="row"><button class="rb minus" data-a="b" data-f="m" data-v="-5" aria-label="-5">−</button><div class="big" id="v-m">${r.m}<span>${t.minutes}</span></div><button class="rb plus" data-a="b" data-f="m" data-v="5" aria-label="+5">+</button></div>
-    <div class="quick">${[10,15,30].map(n=>`<button data-a="b" data-f="m" data-v="${n}">+${n}</button>`).join('')}</div></section>
   </div>
   <button class="btn save" data-a="save" ${empty||lw?'disabled':''}>${t.addRec}</button>
   ${empty?'':`<p class="hint">${t.hint}</p>`}
